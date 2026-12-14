@@ -1,0 +1,152 @@
+{
+  "n_test_images": 1490,
+  "baseline": {
+    "run": "outputs\\baseline_resnet18",
+    "accuracy": 0.8167785234899329,
+    "balanced_accuracy": 0.6987124787644149,
+    "macro_f1": 0.6937928027074592,
+    "macro_roc_auc_ovr": 0.9511643535756277,
+    "top3_accuracy": 0.9664429530201343,
+    "melanoma_recall": 0.559748427672956,
+    "melanoma_precision": 0.48633879781420764,
+    "ece": 0.03519081531355046
+  },
+  "improved": {
+    "run": "outputs\\runs\\resnet18",
+    "accuracy": 0.8080536912751678,
+    "balanced_accuracy": 0.7234301111127092,
+    "macro_f1": 0.7034679305913635,
+    "macro_roc_auc_ovr": 0.9614459248602615,
+    "top3_accuracy": 0.9771812080536912,
+    "melanoma_recall": 0.559748427672956,
+    "melanoma_precision": 0.46113989637305697,
+    "ece": 0.024067221971966264
+  },
+  "overall_delta": [
+    {
+      "metric": "accuracy",
+      "baseline": 0.8167785234899329,
+      "improved": 0.8080536912751678,
+      "delta": -0.008724832214765055
+    },
+    {
+      "metric": "balanced_accuracy",
+      "baseline": 0.6987124787644149,
+      "improved": 0.7234301111127092,
+      "delta": 0.02471763234829427
+    },
+    {
+      "metric": "macro_f1",
+      "baseline": 0.6937928027074592,
+      "improved": 0.7034679305913635,
+      "delta": 0.009675127883904233
+    },
+    {
+      "metric": "macro_roc_auc_ovr",
+      "baseline": 0.9511643535756277,
+      "improved": 0.9614459248602615,
+      "delta": 0.010281571284633806
+    },
+    {
+      "metric": "top3_accuracy",
+      "baseline": 0.9664429530201343,
+      "improved": 0.9771812080536912,
+      "delta": 0.010738255033556965
+    },
+    {
+      "metric": "melanoma_recall",
+      "baseline": 0.559748427672956,
+      "improved": 0.559748427672956,
+      "delta": 0.0
+    },
+    {
+      "metric": "melanoma_precision",
+      "baseline": 0.48633879781420764,
+      "improved": 0.46113989637305697,
+      "delta": -0.025198901441150667
+    }
+  ],
+  "per_class_recall": [
+    {
+      "class": "akiec",
+      "baseline": 0.6666666666666666,
+      "improved": 0.7111111111111111,
+      "delta": 0.04444444444444451
+    },
+    {
+      "class": "bcc",
+      "baseline": 0.76,
+      "improved": 0.6666666666666666,
+      "delta": -0.09333333333333338
+    },
+    {
+      "class": "bkl",
+      "baseline": 0.6280487804878049,
+      "improved": 0.7073170731707317,
+      "delta": 0.07926829268292679
+    },
+    {
+      "class": "df",
+      "baseline": 0.5714285714285714,
+      "improved": 0.6190476190476191,
+      "delta": 0.04761904761904767
+    },
+    {
+      "class": "mel",
+      "baseline": 0.559748427672956,
+      "improved": 0.559748427672956,
+      "delta": 0.0
+    },
+    {
+      "class": "nv",
+      "baseline": 0.9050949050949051,
+      "improved": 0.8801198801198801,
+      "delta": -0.024975024975025018
+    },
+    {
+      "class": "vasc",
+      "baseline": 0.8,
+      "improved": 0.92,
+      "delta": 0.12
+    }
+  ],
+  "baseline_alert": {
+    "argmax_melanoma_recall": 0.559748427672956,
+    "alert": {
+      "target_recall": 0.9,
+      "threshold": 0.01,
+      "precision": 0.2106782106782107,
+      "recall": 0.9182389937106918,
+      "f1": 0.34272300469483563
+    }
+  },
+  "improved_alert": {
+    "argmax_melanoma_recall": 0.559748427672956,
+    "alert": {
+      "target_recall": 0.9,
+      "threshold": 0.1,
+      "selected_on": "validation",
+      "validation": {
+        "threshold": 0.1,
+        "precision": 0.32196162046908317,
+        "recall": 0.9041916167664671,
+        "f1": 0.47484276729559743,
+        "specificity": 0.7626865671641792,
+        "tp": 151,
+        "fp": 318,
+        "fn": 16,
+        "tn": 1022
+      },
+      "test": {
+        "threshold": 0.1,
+        "melanoma_recall": 0.8427672955974843,
+        "melanoma_precision": 0.29777777777777775,
+        "melanoma_specificity": 0.7625845229151015,
+        "tp": 134,
+        "fp": 316,
+        "fn": 25,
+        "tn": 1015
+      }
+    }
+  }
+}
