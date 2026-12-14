@@ -37,6 +37,9 @@ DEFAULT_CHECKPOINTS = [
     Path("outputs/best.pt"),
 ]
 SAMPLE_CLASSES = ["mel", "nv", "bkl"]
+# Sample JPEGs shipped in the repo so the app has one-click examples even when
+# the HAM10000 dataset is absent (e.g. on a deployment).
+BUNDLED_SAMPLES = sorted((Path("assets/samples")).glob("*.jpg"))
 
 FONT = "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
 CARD = (f"font-family:{FONT};background:#ffffff;border:1px solid #e5eaf1;border-radius:14px;"
@@ -94,6 +97,7 @@ def resolve_checkpoint(explicit: str | None) -> Path:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--checkpoint", default=None)
+    ap.add_argument("--host", default=os.getenv("GRADIO_SERVER_NAME", "0.0.0.0"))
     ap.add_argument("--port", type=int, default=7860)
     ap.add_argument("--share", action="store_true")
     args = ap.parse_args()
@@ -141,8 +145,10 @@ def main() -> None:
                             info="Default is selected on the validation set to target high melanoma recall.",
                         )
                         run_btn = gr.Button("Analyze", variant="primary")
-                        gr.Examples(examples=[[p] for p in _sample_images()],
-                                    inputs=[image], label="Try a sample (one click)")
+                        _samples = _sample_images()
+                        if _samples:
+                            gr.Examples(examples=[[p] for p in _samples],
+                                        inputs=[image], label="Try a sample (one click)")
                         with gr.Accordion("Model & calibration", open=False):
                             gr.Markdown(
                                 f"- Architecture: **{meta['arch']}**\n"
@@ -183,7 +189,7 @@ def main() -> None:
                 with gr.Group():
                     gr.Markdown(_about_markdown())
 
-    demo.launch(server_name="127.0.0.1", server_port=args.port,
+    demo.launch(server_name=args.host, server_port=int(os.getenv("PORT", args.port)),
                 show_error=True, share=args.share, theme=gr.themes.Soft())
 
 
@@ -280,6 +286,10 @@ def _probability_chart(probs: dict) -> go.Figure:
 
 
 def _sample_images() -> list[str]:
+    # Prefer the samples bundled in the repo (works without the dataset).
+    if BUNDLED_SAMPLES:
+        return [str(p) for p in BUNDLED_SAMPLES[:3]]
+
     part1 = DATA_DIR / "HAM10000_images_part_1"
     files = sorted(part1.glob("*.jpg"))
     if not files:

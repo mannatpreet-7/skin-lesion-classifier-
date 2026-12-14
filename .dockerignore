@@ -1,0 +1,12 @@
+# Keep the build context small and fast.
+.git
+.gitignore
+__pycache__/
+*.pyc
+data/
+outputs/**/last.pt
+outputs/**/*.npy
+*.md
+!README.md
+.venv/
+venv/
